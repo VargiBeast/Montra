@@ -1,20 +1,17 @@
-# Montra — Complete Rebuild
+# Montra
 
-**Branch:** `feature/complete-montra-rebuild`
+Personal money tracking app — track, understand, and plan your money.
 
-Zero-based reconstruction of Montra with a completely new UI inspired by premium emerald/lime finance design references.
-
-## Product
-
-Track your money. Understand your money. Plan your money.
+Live: https://vargibeast.github.io/Montra/ or https://montra.cash
 
 ## Stack
 
 - React 19 + TypeScript + Vite
 - Supabase (Auth, Postgres, Storage, Edge Functions)
-- Lucide React
-- Tesseract.js (local OCR)
-- Stripe (via existing Edge Functions)
+- Lucide React icons
+- Tesseract.js (local OCR for receipts)
+- Capacitor for iOS/Android
+- Stripe (via Edge Functions)
 
 ## Quick start
 
@@ -33,12 +30,17 @@ npm run dev
 | `npm run typecheck` | TypeScript only |
 | `npm test` | Run tests |
 
-## Architecture
+## Mobile
 
-See `docs/ARCHITECTURE.md` (to be expanded).
+Uses Capacitor. After `npm run build`:
+
+```bash
+npx cap sync
+npx cap open ios   # or android
+```
 
 ## Safety
 
-- This branch is isolated from production.
-- Main and montra.cash remain untouched.
-- No service-role keys, no production schema changes.
+- Local-first where possible
+- No service-role keys in client
+- Data stored in Supabase with RLS
